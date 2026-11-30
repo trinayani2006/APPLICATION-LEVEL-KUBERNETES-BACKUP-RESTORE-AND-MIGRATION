@@ -1,0 +1,48 @@
+{
+  "apiVersion": "velero.io/v1",
+  "kind": "Restore",
+  "metadata": {
+    "creationTimestamp": "2026-09-19T13:48:45Z",
+    "finalizers": [
+      "restores.velero.io/external-resources-finalizer"
+    ],
+    "generation": 10,
+    "name": "kr-velero-c43f1f2b2b-restore",
+    "namespace": "velero",
+    "resourceVersion": "15180",
+    "uid": "87725aca-a62a-4270-b919-b24c4bda8a8d"
+  },
+  "spec": {
+    "backupName": "kr-velero-c43f1f2b2b",
+    "excludedResources": [
+      "nodes",
+      "events",
+      "events.events.k8s.io",
+      "backups.velero.io",
+      "restores.velero.io",
+      "resticrepositories.velero.io",
+      "csinodes.storage.k8s.io",
+      "volumeattachments.storage.k8s.io",
+      "backuprepositories.velero.io"
+    ],
+    "itemOperationTimeout": "4h0m0s",
+    "namespaceMapping": {
+      "kr-vsource-c43f1f2b2b": "kr-vtarget-c43f1f2b2b"
+    },
+    "resourceModifier": {
+      "kind": "ConfigMap",
+      "name": "kr-velero-c43f1f2b2b-modifiers"
+    }
+  },
+  "status": {
+    "completionTimestamp": "2026-09-19T13:49:29Z",
+    "hookStatus": {},
+    "phase": "Completed",
+    "progress": {
+      "itemsRestored": 12,
+      "totalItems": 12
+    },
+    "startTimestamp": "2026-09-19T13:48:45Z",
+    "warnings": 1
+  }
+}

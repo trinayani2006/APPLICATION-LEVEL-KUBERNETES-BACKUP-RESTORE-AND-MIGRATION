@@ -1,0 +1,30 @@
+name: kube-recover-velero
+services:
+  minio:
+    image: quay.io/minio/minio:RELEASE.2025-04-22T22-12-26Z
+    command: server /data --console-address :9001
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set a local MinIO user}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set a local MinIO password}
+    ports: ["127.0.0.1:9091:9001"]
+    volumes: ["backup-data:/data"]
+    networks:
+      kind:
+        aliases: [kr-velero-minio]
+    restart: unless-stopped
+  bucket-init:
+    image: quay.io/minio/mc:RELEASE.2025-04-16T18-13-26Z
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set a local MinIO user}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set a local MinIO password}
+    entrypoint: /bin/sh
+    command:
+      - -c
+      - 'for i in $$(seq 1 60); do mc alias set lab http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD" && mc mb --ignore-existing lab/velero && exit 0; sleep 2; done; exit 1'
+    networks: [kind]
+    depends_on: [minio]
+volumes:
+  backup-data:
+networks:
+  kind:
+    external: true

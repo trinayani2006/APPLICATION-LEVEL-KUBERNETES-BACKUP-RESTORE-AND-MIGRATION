@@ -1,0 +1,88 @@
+{"time": 1789823235.1764536, "stage": "start", "message": "Started run"}
+{"time": 1789823235.2281346, "stage": "source", "message": "Source volume and source HTTP checksum agree"}
+{"time": 1789823235.302894, "stage": "backup", "message": "Backup committed and verified: 61f037bb37ff4b7fbf41e11f043a95bc"}
+{"time": 1789823235.3536954, "stage": "restore", "message": "Verified bytes atomically restored into the separate target Docker volume"}
+{"time": 1789823236.0541625, "stage": "verified", "message": "Accepted: application identity, full checksum, 100 HTTP reads, health and latency all passed"}
+test_actual_http_and_volume_roundtrip (test_desktop.DesktopTests.test_actual_http_and_volume_roundtrip) ... ok
+test_api_rejects_missing_token_and_foreign_origin (test_desktop.DesktopTests.test_api_rejects_missing_token_and_foreign_origin) ... ok
+test_concurrent_action_rejected (test_desktop.DesktopTests.test_concurrent_action_rejected) ... ok
+test_interrupted_job_detected_after_restart (test_desktop.DesktopTests.test_interrupted_job_detected_after_restart) ... ok
+{"time": 1789823236.4160738, "stage": "start", "message": "Started restore"}
+{"time": 1789823236.41956, "stage": "error", "message": "No saved backup. Run backup and restore first"}
+test_missing_backup_fails (test_desktop.DesktopTests.test_missing_backup_fails) ... ok
+{"time": 1789823236.5232356, "stage": "start", "message": "Started run"}
+{"time": 1789823236.6008413, "stage": "source", "message": "Source volume and source HTTP checksum agree"}
+{"time": 1789823236.7171474, "stage": "backup", "message": "Backup committed and verified: 4b0f42e3c6f24c04b181c4b167643894"}
+{"time": 1789823236.752336, "stage": "restore", "message": "Verified bytes atomically restored into the separate target Docker volume"}
+{"time": 1789823237.583353, "stage": "verified", "message": "Accepted: application identity, full checksum, 100 HTTP reads, health and latency all passed"}
+test_persistence_and_whole_file_method (test_desktop.DesktopTests.test_persistence_and_whole_file_method) ... ok
+test_progress_counts_bytes_before_atomic_publish (test_desktop.DesktopTests.test_progress_counts_bytes_before_atomic_publish) ... ok
+{"time": 1789823238.6077409, "stage": "start", "message": "Started run"}
+{"time": 1789823238.872701, "stage": "source", "message": "Source volume and source HTTP checksum agree"}
+{"time": 1789823239.1209815, "stage": "backup", "message": "Backup committed and verified: 6617ed68b8a54e4bb92037dfcc5bd6f9"}
+{"time": 1789823239.2082765, "stage": "restore", "message": "Verified bytes atomically restored into the separate target Docker volume"}
+{"time": 1789823240.0303006, "stage": "verified", "message": "Accepted: application identity, full checksum, 100 HTTP reads, health and latency all passed"}
+{"time": 1789823240.0491247, "stage": "start", "message": "Started corrupt"}
+{"time": 1789823240.0777113, "stage": "fault", "message": "Changed a byte on the real target volume; HTTP checksum detected corruption"}
+{"time": 1789823240.153264, "stage": "start", "message": "Started restore"}
+{"time": 1789823240.2012177, "stage": "restore", "message": "Verified bytes atomically restored into the separate target Docker volume"}
+{"time": 1789823240.754842, "stage": "verified", "message": "Accepted: application identity, full checksum, 100 HTTP reads, health and latency all passed"}
+test_real_corruption_detected_and_restored (test_desktop.DesktopTests.test_real_corruption_detected_and_restored) ... ok
+{"time": 1789823241.0507035, "stage": "start", "message": "Started run"}
+{"time": 1789823241.1003852, "stage": "source", "message": "Source volume and source HTTP checksum agree"}
+{"time": 1789823241.2004178, "stage": "backup", "message": "Backup committed and verified: 900fd79a2ba6430d9603357eef04f798"}
+{"time": 1789823241.2510455, "stage": "restore", "message": "Verified bytes atomically restored into the separate target Docker volume"}
+{"time": 1789823241.8572054, "stage": "verified", "message": "Accepted: application identity, full checksum, 100 HTTP reads, health and latency all passed"}
+{"time": 1789823241.8887894, "stage": "start", "message": "Started restore"}
+{"time": 1789823241.9034593, "stage": "error", "message": "Chunk integrity failed: 4f572c7018cdff91f47631f19cbaeb40802748f7e392a1b160ca52630595f242"}
+test_repository_corruption_keeps_target_unchanged (test_desktop.DesktopTests.test_repository_corruption_keeps_target_unchanged) ... ok
+Running baseline backup/restore trials...
+Running compatibility ablation and profile sensitivity...
+Running end-to-end migrations...
+Injecting five fault classes and verifying recovery...
+Running 5 real loopback HTTP probes...
+test_complete_campaign (test_recovery.EndToEndTests.test_complete_campaign) ... ok
+test_http_probes_and_business_hash (test_recovery.EndToEndTests.test_http_probes_and_business_hash) ... ok
+test_live_desired_subset_detects_changed_value (test_recovery.EndToEndTests.test_live_desired_subset_detects_changed_value) ... ok
+test_migration_and_idempotent_retry (test_recovery.EndToEndTests.test_migration_and_idempotent_retry) ... ok
+test_oracle_catches_silent_nonfirst_block_corruption (test_recovery.EndToEndTests.test_oracle_catches_silent_nonfirst_block_corruption) ... ok
+test_oracle_configuration_drift (test_recovery.EndToEndTests.test_oracle_configuration_drift) ... ok
+test_ablation_actual_outcomes (test_recovery.PlannerTests.test_ablation_actual_outcomes) ... ok
+test_collision (test_recovery.PlannerTests.test_collision) ... ok
+test_crd_precedes_custom_resource (test_recovery.PlannerTests.test_crd_precedes_custom_resource) ... ok
+test_dependency_cycle (test_recovery.PlannerTests.test_dependency_cycle) ... ok
+test_full_plan_and_inputs_not_mutated (test_recovery.PlannerTests.test_full_plan_and_inputs_not_mutated) ... ok
+test_insufficient_capacity (test_recovery.PlannerTests.test_insufficient_capacity) ... ok
+test_legacy_semantic_loss_rejected (test_recovery.PlannerTests.test_legacy_semantic_loss_rejected) ... ok
+test_missing_config_dependency (test_recovery.PlannerTests.test_missing_config_dependency) ... ok
+test_missing_crd (test_recovery.PlannerTests.test_missing_crd) ... ok
+test_no_implicit_default_storage_class (test_recovery.PlannerTests.test_no_implicit_default_storage_class) ... ok
+test_optional_dependency (test_recovery.PlannerTests.test_optional_dependency) ... ok
+test_plan_tampering_rejected (test_recovery.PlannerTests.test_plan_tampering_rejected) ... ok
+test_quantities (test_recovery.PlannerTests.test_quantities) ... ok
+test_rejected_plan_cannot_execute (test_recovery.PlannerTests.test_rejected_plan_cannot_execute) ... ok
+test_selector_derivation (test_recovery.PlannerTests.test_selector_derivation) ... ok
+test_selector_mismatch (test_recovery.PlannerTests.test_selector_mismatch) ... ok
+test_statefulset_service_dependency_overrides_phase (test_recovery.PlannerTests.test_statefulset_service_dependency_overrides_phase) ... ok
+test_target_and_rules_drift (test_recovery.PlannerTests.test_target_and_rules_drift) ... ok
+test_three_profiles (test_recovery.PlannerTests.test_three_profiles) ... ok
+test_unknown_api_kind (test_recovery.PlannerTests.test_unknown_api_kind) ... ok
+test_unsupported_access_mode (test_recovery.PlannerTests.test_unsupported_access_mode) ... ok
+test_unsupported_datasource (test_recovery.PlannerTests.test_unsupported_datasource) ... ok
+test_unsupported_volume_mode (test_recovery.PlannerTests.test_unsupported_volume_mode) ... ok
+test_both_paths_exact_restore (test_recovery.RepositoryTests.test_both_paths_exact_restore) ... ok
+test_corrupt_chunk_fails_without_overwriting_target (test_recovery.RepositoryTests.test_corrupt_chunk_fails_without_overwriting_target) ... ok
+test_corrupt_existing_chunk_not_reused (test_recovery.RepositoryTests.test_corrupt_existing_chunk_not_reused) ... ok
+test_corrupt_snapshot (test_recovery.RepositoryTests.test_corrupt_snapshot) ... ok
+test_deduplication (test_recovery.RepositoryTests.test_deduplication) ... ok
+test_manifest_tamper (test_recovery.RepositoryTests.test_manifest_tamper) ... ok
+test_missing_backup (test_recovery.RepositoryTests.test_missing_backup) ... ok
+test_traversal_and_repo_overwrite_rejected (test_recovery.RepositoryTests.test_traversal_and_repo_overwrite_rejected) ... ok
+test_bundle_binds_source_and_emits_pvc_mapping (test_recovery.VeleroTests.test_bundle_binds_source_and_emits_pvc_mapping) ... ok
+test_csi_bundle_enables_snapshot_data_movement (test_recovery.VeleroTests.test_csi_bundle_enables_snapshot_data_movement) ... ok
+test_unsupported_conversion_not_silently_dropped (test_recovery.VeleroTests.test_unsupported_conversion_not_silently_dropped) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 12.284s
+
+OK

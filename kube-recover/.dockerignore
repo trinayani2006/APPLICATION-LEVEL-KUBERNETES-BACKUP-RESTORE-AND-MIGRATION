@@ -1,0 +1,5 @@
+*
+!kube_recover
+!kube_recover/*.py
+!kube_recover/*.html
+!Dockerfile

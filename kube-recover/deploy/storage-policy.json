@@ -1,0 +1,11 @@
+{
+  "allowed_namespaces": ["recovered"],
+  "existing_resources": [],
+  "storage_classes": {
+    "standard": {
+      "max_capacity": "10Gi",
+      "access_modes": ["ReadWriteOnce"],
+      "volume_modes": ["Filesystem"]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# Replace the bucket/endpoint and create cloud-credentials separately.
+# Do not commit credentials. Use accessMode: ReadOnly on the target cluster.
+apiVersion: velero.io/v1
+kind: BackupStorageLocation
+metadata:
+  name: default
+  namespace: velero
+spec:
+  provider: aws
+  accessMode: ReadWrite
+  objectStorage:
+    bucket: REPLACE_WITH_PRIVATE_BACKUP_BUCKET
+  credential:
+    name: cloud-credentials
+    key: cloud
+  config:
+    region: us-east-1
+    s3ForcePathStyle: "true"
+    s3Url: https://REPLACE_WITH_S3_ENDPOINT

@@ -1,0 +1,67 @@
+{
+  "bytes_done": 25165824,
+  "items": [
+    {
+      "apiVersion": "velero.io/v1",
+      "kind": "PodVolumeRestore",
+      "metadata": {
+        "creationTimestamp": "2026-09-19T13:48:53Z",
+        "generateName": "kr-velero-c43f1f2b2b-restore-",
+        "generation": 6,
+        "labels": {
+          "velero.io/pod-uid": "2c1fc231-90f4-4e3e-831d-e4bcd44738c9",
+          "velero.io/pvc-uid": "f299ee33-a760-4ab2-a891-00d1809f3483",
+          "velero.io/restore-name": "kr-velero-c43f1f2b2b-restore",
+          "velero.io/restore-uid": "87725aca-a62a-4270-b919-b24c4bda8a8d"
+        },
+        "name": "kr-velero-c43f1f2b2b-restore-xmj7m",
+        "namespace": "velero",
+        "ownerReferences": [
+          {
+            "apiVersion": "velero.io/v1",
+            "controller": true,
+            "kind": "Restore",
+            "name": "kr-velero-c43f1f2b2b-restore",
+            "uid": "87725aca-a62a-4270-b919-b24c4bda8a8d"
+          }
+        ],
+        "resourceVersion": "15170",
+        "uid": "9a3f73cf-d30e-4bf9-8908-b561aa1878b9"
+      },
+      "spec": {
+        "backupStorageLocation": "default",
+        "pod": {
+          "kind": "Pod",
+          "name": "state-service-54f9cb7b7d-ljdsh",
+          "namespace": "kr-vtarget-c43f1f2b2b",
+          "uid": "2c1fc231-90f4-4e3e-831d-e4bcd44738c9"
+        },
+        "repoIdentifier": "",
+        "snapshotID": "041ae933aabe792acd59a5e2efa461ca",
+        "snapshotSize": 25165824,
+        "sourceNamespace": "kr-vsource-c43f1f2b2b",
+        "uploaderType": "kopia",
+        "volume": "data"
+      },
+      "status": {
+        "acceptedTimestamp": "2026-09-19T13:49:05Z",
+        "completionTimestamp": "2026-09-19T13:49:25Z",
+        "node": "kr-target-x20-control-plane",
+        "phase": "Completed",
+        "progress": {
+          "bytesDone": 25165824,
+          "totalBytes": 25165824
+        },
+        "startTimestamp": "2026-09-19T13:49:08Z"
+      }
+    }
+  ],
+  "percent": 100.0,
+  "total_bytes": 25165824,
+  "volumes": [
+    {
+      "name": "kr-velero-c43f1f2b2b-restore-xmj7m",
+      "phase": "Completed"
+    }
+  ]
+}

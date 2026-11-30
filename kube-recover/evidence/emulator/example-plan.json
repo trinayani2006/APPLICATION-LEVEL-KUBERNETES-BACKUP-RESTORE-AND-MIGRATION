@@ -1,0 +1,238 @@
+{
+  "accepted": true,
+  "config_hash": "94ff7547adfb70852a7d489a167253323c3a990c35f0375080ed86ebc7818b4c",
+  "operations": [
+    "apiextensions.k8s.io|CustomResourceDefinition||checkpoints.recovery.example.io",
+    "|Namespace||recovered",
+    "|ConfigMap|recovered|app-config",
+    "|PersistentVolumeClaim|recovered|app-data",
+    "apps|Deployment|recovered|state-service",
+    "recovery.example.io|Checkpoint|recovered|application",
+    "|Service|recovered|state-service"
+  ],
+  "plan_hash": "23de319327aa29df1551bfcf363d321da88ca9bb1052e6ab59107796e91c6f56",
+  "rejections": [],
+  "resources": [
+    {
+      "apiVersion": "apiextensions.k8s.io/v1",
+      "kind": "CustomResourceDefinition",
+      "metadata": {
+        "name": "checkpoints.recovery.example.io"
+      },
+      "spec": {
+        "group": "recovery.example.io",
+        "names": {
+          "kind": "Checkpoint",
+          "plural": "checkpoints",
+          "singular": "checkpoint"
+        },
+        "scope": "Namespaced",
+        "versions": [
+          {
+            "name": "v1",
+            "schema": {
+              "openAPIV3Schema": {
+                "properties": {
+                  "spec": {
+                    "properties": {
+                      "generation": {
+                        "type": "integer"
+                      }
+                    },
+                    "type": "object"
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "served": true,
+            "storage": true
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "name": "recovered"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "data": {
+        "APP_MODE": "recovery"
+      },
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "app-config",
+        "namespace": "recovered"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "PersistentVolumeClaim",
+      "metadata": {
+        "name": "app-data",
+        "namespace": "recovered"
+      },
+      "spec": {
+        "accessModes": [
+          "ReadWriteOnce"
+        ],
+        "resources": {
+          "requests": {
+            "storage": "1Gi"
+          }
+        },
+        "storageClassName": "standard-rwo"
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "state-service",
+        "namespace": "recovered"
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "state-service"
+          }
+        },
+        "strategy": {
+          "type": "Recreate"
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "state-service"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "envFrom": [
+                  {
+                    "configMapRef": {
+                      "name": "app-config"
+                    }
+                  }
+                ],
+                "image": "kube-recover:0.1.0",
+                "name": "app",
+                "ports": [
+                  {
+                    "containerPort": 8080
+                  }
+                ],
+                "volumeMounts": [
+                  {
+                    "mountPath": "/data",
+                    "name": "data"
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "data",
+                "persistentVolumeClaim": {
+                  "claimName": "app-data"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "recovery.example.io/v1",
+      "kind": "Checkpoint",
+      "metadata": {
+        "name": "application",
+        "namespace": "recovered"
+      },
+      "spec": {
+        "generation": 1
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "state-service",
+        "namespace": "recovered"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 8080,
+            "targetPort": 8080
+          }
+        ],
+        "selector": {
+          "app": "state-service"
+        }
+      }
+    }
+  ],
+  "rule_version": "2026-09-19.1",
+  "rules_hash": "20d4b383307ea2b42f70f402271451bc08d477f408505c5bae662f9e35f22630",
+  "schema_version": 1,
+  "source_hash": "d00e1d31f0ad30a5df33b1c85708342367235d1e5e2695844ddf68029cd2bb5d",
+  "target_hash": "bdd543bf88cdc68351735fc9030ef3858b850a033484dd653ee6d749a9529f72",
+  "transformations": [
+    {
+      "after": "recovered",
+      "before": "legacy",
+      "resource": "|Namespace||recovered",
+      "rule": "namespace-map-v1"
+    },
+    {
+      "after": "recovered",
+      "before": "legacy",
+      "resource": "|ConfigMap|recovered|app-config",
+      "rule": "namespace-map-v1"
+    },
+    {
+      "after": "recovered",
+      "before": "legacy",
+      "resource": "|PersistentVolumeClaim|recovered|app-data",
+      "rule": "namespace-map-v1"
+    },
+    {
+      "after": "standard-rwo",
+      "before": "gp2",
+      "resource": "|PersistentVolumeClaim|recovered|app-data",
+      "rule": "storage-class-v1"
+    },
+    {
+      "after": "apps/v1",
+      "before": "extensions/v1beta1",
+      "resource": "apps|Deployment|legacy|state-service",
+      "rule": "deployment-api-v1"
+    },
+    {
+      "after": "recovered",
+      "before": "legacy",
+      "resource": "apps|Deployment|recovered|state-service",
+      "rule": "namespace-map-v1"
+    },
+    {
+      "after": "recovered",
+      "before": "legacy",
+      "resource": "|Service|recovered|state-service",
+      "rule": "namespace-map-v1"
+    },
+    {
+      "after": "recovered",
+      "before": "legacy",
+      "resource": "recovery.example.io|Checkpoint|recovered|application",
+      "rule": "namespace-map-v1"
+    }
+  ],
+  "variant": "full"
+}

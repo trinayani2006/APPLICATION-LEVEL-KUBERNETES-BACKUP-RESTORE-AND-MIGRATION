@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kube-recover"
+version = "0.1.0"
+description = "Compatibility-aware Kubernetes recovery research implementation"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+yaml = ["PyYAML>=6.0.2,<7"]
+
+[project.scripts]
+kube-recover = "kube_recover.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["kube_recover*"]
+
+[tool.setuptools.package-data]
+kube_recover = ["*.html"]

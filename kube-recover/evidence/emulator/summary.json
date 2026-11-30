@@ -1,0 +1,221 @@
+{
+  "environment": {
+    "fixture_mib": 24,
+    "implementation": "kube-recover 0.1.0",
+    "live_kubernetes": false,
+    "logical_cpus": 12,
+    "memory_limit": "not constrained",
+    "mode": "local-emulator",
+    "percentile_method": "nearest-rank",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "probes": 1000,
+    "python": "3.11.1",
+    "seed": 20260919,
+    "timestamp_unix": 1789765690.0816782,
+    "timing_notes": "perf_counter wall time, fsync enabled; Python tracemalloc active for baseline backup/restore; excludes OS page cache",
+    "trials_per_condition": 30
+  },
+  "groups": {
+    "ablation/api": {
+      "planning_ms": {
+        "p50": 1.1831000010715798,
+        "p95": 2.022700005909428,
+        "p99": 3.0918000120436773
+      },
+      "success_rate": 0.5,
+      "successful": 60,
+      "trials": 120
+    },
+    "ablation/api-storage": {
+      "planning_ms": {
+        "p50": 1.1471000034362078,
+        "p95": 2.3520000104326755,
+        "p99": 2.945000000181608
+      },
+      "success_rate": 0.75,
+      "successful": 90,
+      "trials": 120
+    },
+    "ablation/full": {
+      "planning_ms": {
+        "p50": 1.5224000089801848,
+        "p95": 5.596600007265806,
+        "p99": 9.810599993215874
+      },
+      "success_rate": 1.0,
+      "successful": 120,
+      "trials": 120
+    },
+    "ablation/naive": {
+      "planning_ms": {
+        "p50": 1.1955000081798062,
+        "p95": 3.303999998024665,
+        "p99": 3.9789000002201647
+      },
+      "success_rate": 0.25,
+      "successful": 30,
+      "trials": 120
+    },
+    "baseline/chunked": {
+      "backup_ms": {
+        "p50": 622.6031000114745,
+        "p95": 890.855499994359,
+        "p99": 999.404100002721
+      },
+      "bytes_written": {
+        "p50": 12582912,
+        "p95": 12582912,
+        "p99": 12582912
+      },
+      "peak_python_bytes": {
+        "p50": 3168825,
+        "p95": 3168825,
+        "p99": 3169137
+      },
+      "restore_ms": {
+        "p50": 270.9977000049548,
+        "p95": 417.62009999365546,
+        "p99": 727.9809000028763
+      },
+      "success_rate": 1.0,
+      "successful": 30,
+      "trials": 30
+    },
+    "baseline/snapshot": {
+      "backup_ms": {
+        "p50": 441.41270000545774,
+        "p95": 785.9878000017488,
+        "p99": 1776.463700007298
+      },
+      "bytes_written": {
+        "p50": 25165824,
+        "p95": 25165824,
+        "p99": 25165824
+      },
+      "peak_python_bytes": {
+        "p50": 2126902,
+        "p95": 2127262,
+        "p99": 2150649
+      },
+      "restore_ms": {
+        "p50": 232.90640000777785,
+        "p95": 683.8407000032021,
+        "p99": 713.8146000070265
+      },
+      "success_rate": 1.0,
+      "successful": 30,
+      "trials": 30
+    },
+    "fault/api-version-skew": {
+      "recovery_ms": {
+        "p50": 168.17299999820534,
+        "p95": 247.32379999477416,
+        "p99": 285.03539999655914
+      },
+      "success_rate": 1.0,
+      "successful": 30,
+      "trials": 30
+    },
+    "fault/configuration-drift": {
+      "recovery_ms": {
+        "p50": 121.45299999974668,
+        "p95": 203.24360000086017,
+        "p99": 213.50579999852926
+      },
+      "success_rate": 1.0,
+      "successful": 30,
+      "trials": 30
+    },
+    "fault/dependency-outage": {
+      "recovery_ms": {
+        "p50": 429.3634000059683,
+        "p95": 656.2753000034718,
+        "p99": 715.3337000054307
+      },
+      "success_rate": 1.0,
+      "successful": 30,
+      "trials": 30
+    },
+    "fault/partial-data-corruption": {
+      "recovery_ms": {
+        "p50": 398.45490000152495,
+        "p95": 799.8479000088992,
+        "p99": 1015.6787000014447
+      },
+      "success_rate": 1.0,
+      "successful": 30,
+      "trials": 30
+    },
+    "fault/storage-mapping-disabled": {
+      "recovery_ms": {
+        "p50": 153.01009999529924,
+        "p95": 218.22850000171456,
+        "p99": 228.1381000066176
+      },
+      "success_rate": 1.0,
+      "successful": 30,
+      "trials": 30
+    },
+    "migration/full": {
+      "end_to_end_ms": {
+        "p50": 715.1080999901751,
+        "p95": 1063.7856999965152,
+        "p99": 1271.9561000121757
+      },
+      "success_rate": 1.0,
+      "successful": 30,
+      "trials": 30
+    },
+    "portability/A": {
+      "planning_ms": {
+        "p50": 5.138699998497032,
+        "p95": 13.974099987535737,
+        "p99": 16.08970000233967
+      },
+      "success_rate": 1.0,
+      "successful": 30,
+      "trials": 30
+    },
+    "portability/B": {
+      "planning_ms": {
+        "p50": 2.013799996348098,
+        "p95": 5.900000003748573,
+        "p99": 6.436800002120435
+      },
+      "success_rate": 1.0,
+      "successful": 30,
+      "trials": 30
+    },
+    "portability/C": {
+      "planning_ms": {
+        "p50": 1.599700000951998,
+        "p95": 2.745100005995482,
+        "p99": 2.751799998804927
+      },
+      "success_rate": 1.0,
+      "successful": 30,
+      "trials": 30
+    }
+  },
+  "kpis": {
+    "fault_scenario_coverage": 1.0,
+    "migration_correctness": 1.0,
+    "recovery_success": 1.0,
+    "request_p95_ms": 8.382999993045814,
+    "restore_fidelity": 1.0,
+    "service_error_rate": 0.0
+  },
+  "passed": true,
+  "service": {
+    "count": 1000,
+    "error_rate": 0.0,
+    "errors": 0,
+    "latency_ms": {
+      "p50": 4.425099992658943,
+      "p95": 8.382999993045814,
+      "p99": 19.717400005902164
+    },
+    "passed": true,
+    "slo_ms": 1000
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "bytes_done": 25165824,
+  "items": [
+    {
+      "apiVersion": "velero.io/v1",
+      "kind": "PodVolumeBackup",
+      "metadata": {
+        "annotations": {
+          "velero.io/pvc-name": "app-data"
+        },
+        "creationTimestamp": "2026-09-19T13:47:44Z",
+        "generateName": "kr-velero-c43f1f2b2b-",
+        "generation": 7,
+        "labels": {
+          "velero.io/backup-name": "kr-velero-c43f1f2b2b",
+          "velero.io/backup-uid": "d1855b39-5cee-4eb1-93b6-1723af58b701",
+          "velero.io/pvc-uid": "d8936cc7-a5e7-4edb-bf55-88fc5dda7886"
+        },
+        "name": "kr-velero-c43f1f2b2b-9b4hw",
+        "namespace": "velero",
+        "ownerReferences": [
+          {
+            "apiVersion": "velero.io/v1",
+            "controller": true,
+            "kind": "Backup",
+            "name": "kr-velero-c43f1f2b2b",
+            "uid": "d1855b39-5cee-4eb1-93b6-1723af58b701"
+          }
+        ],
+        "resourceVersion": "24026",
+        "uid": "9be1da54-4a5e-475d-955a-246f100cc936"
+      },
+      "spec": {
+        "backupStorageLocation": "default",
+        "node": "desktop-control-plane",
+        "pod": {
+          "kind": "Pod",
+          "name": "state-service-54f9cb7b7d-ljdsh",
+          "namespace": "kr-vsource-c43f1f2b2b",
+          "uid": "29296730-088f-4790-915e-1143c3ba4b71"
+        },
+        "repoIdentifier": "",
+        "tags": {
+          "backup": "kr-velero-c43f1f2b2b",
+          "backup-uid": "d1855b39-5cee-4eb1-93b6-1723af58b701",
+          "ns": "kr-vsource-c43f1f2b2b",
+          "pod": "state-service-54f9cb7b7d-ljdsh",
+          "pod-uid": "29296730-088f-4790-915e-1143c3ba4b71",
+          "pvc-uid": "d8936cc7-a5e7-4edb-bf55-88fc5dda7886",
+          "volume": "data"
+        },
+        "uploaderType": "kopia",
+        "volume": "data"
+      },
+      "status": {
+        "acceptedTimestamp": "2026-09-19T13:47:44Z",
+        "completionTimestamp": "2026-09-19T13:48:14Z",
+        "incrementalBytes": 25165824,
+        "path": "/9be1da54-4a5e-475d-955a-246f100cc936",
+        "phase": "Completed",
+        "progress": {
+          "bytesDone": 25165824,
+          "totalBytes": 25165824
+        },
+        "snapshotID": "041ae933aabe792acd59a5e2efa461ca",
+        "startTimestamp": "2026-09-19T13:47:49Z"
+      }
+    }
+  ],
+  "percent": 100.0,
+  "total_bytes": 25165824,
+  "volumes": [
+    {
+      "name": "kr-velero-c43f1f2b2b-9b4hw",
+      "phase": "Completed"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "allowed_namespaces": [
+    "default"
+  ],
+  "crds": [],
+  "existing_resources": [],
+  "name": "C",
+  "namespaces": [
+    "default"
+  ],
+  "resources": [
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "namespaced": false
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "namespaced": true
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Secret",
+      "namespaced": true
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "namespaced": true
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "PersistentVolumeClaim",
+      "namespaced": true
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "namespaced": true
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "namespaced": true
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "namespaced": true
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "StatefulSet",
+      "namespaced": true
+    },
+    {
+      "apiVersion": "apiextensions.k8s.io/v1",
+      "kind": "CustomResourceDefinition",
+      "namespaced": false
+    }
+  ],
+  "schema_version": 1,
+  "storage_classes": {
+    "local-rwo": {
+      "access_modes": [
+        "ReadWriteOnce"
+      ],
+      "max_capacity": "100Gi",
+      "provisioner": "emulator",
+      "volume_modes": [
+        "Filesystem"
+      ]
+    }
+  }
+}

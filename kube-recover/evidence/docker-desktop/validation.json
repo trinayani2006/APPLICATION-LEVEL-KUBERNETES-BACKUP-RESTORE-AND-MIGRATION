@@ -1,0 +1,19 @@
+{
+  "automated_tests_passed": 57,
+  "docker_compose_project": "kube-recover",
+  "console_url": "http://localhost:8090",
+  "real_docker_volume_workflow": true,
+  "kubernetes_emulator_used": false,
+  "real_velero_minio_migration": true,
+  "methods_verified": [
+    "chunked",
+    "whole-file",
+    "velero-fsb-kopia"
+  ],
+  "corruption_detected": true,
+  "recovered_from_saved_backup": true,
+  "history_and_backup_survived_console_recreation": true,
+  "completed_verified_operations": 3,
+  "http_errors": 0,
+  "http_probes": 300
+}

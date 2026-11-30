@@ -1,0 +1,50 @@
+Running baseline backup/restore trials...
+Running compatibility ablation and profile sensitivity...
+Running end-to-end migrations...
+Injecting five fault classes and verifying recovery...
+Running 5 real loopback HTTP probes...
+test_complete_campaign (test_recovery.EndToEndTests.test_complete_campaign) ... ok
+test_http_probes_and_business_hash (test_recovery.EndToEndTests.test_http_probes_and_business_hash) ... ok
+test_live_desired_subset_detects_changed_value (test_recovery.EndToEndTests.test_live_desired_subset_detects_changed_value) ... ok
+test_migration_and_idempotent_retry (test_recovery.EndToEndTests.test_migration_and_idempotent_retry) ... ok
+test_oracle_catches_silent_nonfirst_block_corruption (test_recovery.EndToEndTests.test_oracle_catches_silent_nonfirst_block_corruption) ... ok
+test_oracle_configuration_drift (test_recovery.EndToEndTests.test_oracle_configuration_drift) ... ok
+test_ablation_actual_outcomes (test_recovery.PlannerTests.test_ablation_actual_outcomes) ... ok
+test_collision (test_recovery.PlannerTests.test_collision) ... ok
+test_crd_precedes_custom_resource (test_recovery.PlannerTests.test_crd_precedes_custom_resource) ... ok
+test_dependency_cycle (test_recovery.PlannerTests.test_dependency_cycle) ... ok
+test_full_plan_and_inputs_not_mutated (test_recovery.PlannerTests.test_full_plan_and_inputs_not_mutated) ... ok
+test_insufficient_capacity (test_recovery.PlannerTests.test_insufficient_capacity) ... ok
+test_legacy_semantic_loss_rejected (test_recovery.PlannerTests.test_legacy_semantic_loss_rejected) ... ok
+test_missing_config_dependency (test_recovery.PlannerTests.test_missing_config_dependency) ... ok
+test_missing_crd (test_recovery.PlannerTests.test_missing_crd) ... ok
+test_no_implicit_default_storage_class (test_recovery.PlannerTests.test_no_implicit_default_storage_class) ... ok
+test_optional_dependency (test_recovery.PlannerTests.test_optional_dependency) ... ok
+test_plan_tampering_rejected (test_recovery.PlannerTests.test_plan_tampering_rejected) ... ok
+test_quantities (test_recovery.PlannerTests.test_quantities) ... ok
+test_rejected_plan_cannot_execute (test_recovery.PlannerTests.test_rejected_plan_cannot_execute) ... ok
+test_selector_derivation (test_recovery.PlannerTests.test_selector_derivation) ... ok
+test_selector_mismatch (test_recovery.PlannerTests.test_selector_mismatch) ... ok
+test_statefulset_service_dependency_overrides_phase (test_recovery.PlannerTests.test_statefulset_service_dependency_overrides_phase) ... ok
+test_target_and_rules_drift (test_recovery.PlannerTests.test_target_and_rules_drift) ... ok
+test_three_profiles (test_recovery.PlannerTests.test_three_profiles) ... ok
+test_unknown_api_kind (test_recovery.PlannerTests.test_unknown_api_kind) ... ok
+test_unsupported_access_mode (test_recovery.PlannerTests.test_unsupported_access_mode) ... ok
+test_unsupported_datasource (test_recovery.PlannerTests.test_unsupported_datasource) ... ok
+test_unsupported_volume_mode (test_recovery.PlannerTests.test_unsupported_volume_mode) ... ok
+test_both_paths_exact_restore (test_recovery.RepositoryTests.test_both_paths_exact_restore) ... ok
+test_corrupt_chunk_fails_without_overwriting_target (test_recovery.RepositoryTests.test_corrupt_chunk_fails_without_overwriting_target) ... ok
+test_corrupt_existing_chunk_not_reused (test_recovery.RepositoryTests.test_corrupt_existing_chunk_not_reused) ... ok
+test_corrupt_snapshot (test_recovery.RepositoryTests.test_corrupt_snapshot) ... ok
+test_deduplication (test_recovery.RepositoryTests.test_deduplication) ... ok
+test_manifest_tamper (test_recovery.RepositoryTests.test_manifest_tamper) ... ok
+test_missing_backup (test_recovery.RepositoryTests.test_missing_backup) ... ok
+test_traversal_and_repo_overwrite_rejected (test_recovery.RepositoryTests.test_traversal_and_repo_overwrite_rejected) ... ok
+test_bundle_binds_source_and_emits_pvc_mapping (test_recovery.VeleroTests.test_bundle_binds_source_and_emits_pvc_mapping) ... ok
+test_csi_bundle_enables_snapshot_data_movement (test_recovery.VeleroTests.test_csi_bundle_enables_snapshot_data_movement) ... ok
+test_unsupported_conversion_not_silently_dropped (test_recovery.VeleroTests.test_unsupported_conversion_not_silently_dropped) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 10.646s
+
+OK

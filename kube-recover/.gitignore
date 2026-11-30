@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+demo/
+demo-run/
+runs/
+*.bin
+*.image
+*.tar
+*.zip
+credentials*

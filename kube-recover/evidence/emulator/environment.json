@@ -1,0 +1,16 @@
+{
+  "fixture_mib": 24,
+  "implementation": "kube-recover 0.1.0",
+  "live_kubernetes": false,
+  "logical_cpus": 12,
+  "memory_limit": "not constrained",
+  "mode": "local-emulator",
+  "percentile_method": "nearest-rank",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "probes": 1000,
+  "python": "3.11.1",
+  "seed": 20260919,
+  "timestamp_unix": 1789765690.0816782,
+  "timing_notes": "perf_counter wall time, fsync enabled; Python tracemalloc active for baseline backup/restore; excludes OS page cache",
+  "trials_per_condition": 30
+}

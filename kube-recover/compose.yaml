@@ -1,0 +1,64 @@
+name: kube-recover
+
+x-app: &app
+  image: kube-recover-desktop:0.2.0
+  build: .
+  init: true
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  cap_drop: [ALL]
+  mem_limit: 256m
+
+services:
+  source-app:
+    <<: *app
+    command: [python, -m, kube_recover.desktop, app, --role, source]
+    ports: ["127.0.0.1:8091:8080"]
+    volumes: ["source-data:/data"]
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://localhost:8080/healthz', timeout=20)"]
+      interval: 10s
+      timeout: 30s
+      retries: 5
+      start_period: 15s
+
+  target-app:
+    <<: *app
+    command: [python, -m, kube_recover.desktop, app, --role, target]
+    ports: ["127.0.0.1:8092:8080"]
+    volumes: ["target-data:/data"]
+    healthcheck:
+      # Process health is separate from application data readiness.
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://localhost:8080/identity', timeout=20)"]
+      interval: 10s
+      timeout: 30s
+      retries: 5
+
+  recovery-console:
+    <<: *app
+    command: [python, -m, kube_recover.desktop, console]
+    ports: ["127.0.0.1:8090:8080"]
+    volumes:
+      - source-data:/source:ro
+      - target-data:/target
+      - recovery-data:/data
+      - ./runs:/velero-runs:ro
+    environment:
+      SOURCE_URL: http://source-app:8080
+      TARGET_URL: http://target-app:8080
+    depends_on:
+      source-app:
+        condition: service_healthy
+      target-app:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://localhost:8080/healthz', timeout=20)"]
+      interval: 10s
+      timeout: 30s
+      retries: 5
+
+volumes:
+  source-data:
+  target-data:
+  recovery-data:

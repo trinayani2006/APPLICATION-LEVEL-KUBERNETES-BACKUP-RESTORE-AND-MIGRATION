@@ -1,0 +1,11 @@
+{
+  "deployment_to_apps_v1": true,
+  "install_bundled_crds": true,
+  "namespace_map": {
+    "legacy": "default"
+  },
+  "schema_version": 1,
+  "storage_map": {
+    "gp2": "local-rwo"
+  }
+}

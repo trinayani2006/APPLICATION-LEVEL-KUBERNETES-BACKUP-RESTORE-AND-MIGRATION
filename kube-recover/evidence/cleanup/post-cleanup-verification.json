@@ -1,0 +1,620 @@
+{
+  "checked_unix": 1789803863.0896008,
+  "compose": [
+    {
+      "Command": "\"python -m kube_reco\u00e2\u20ac\u00a6\"",
+      "CreatedAt": "2026-09-19 13:01:51 +0530 IST",
+      "ExitCode": 0,
+      "Health": "healthy",
+      "ID": "1f48588bf969",
+      "Image": "kube-recover-desktop:0.2.0",
+      "Labels": "com.docker.compose.project.working_dir=C:\\Users\\rohit\\Documents\\Codex\\2026-09-19\\this-is-x20\\outputs\\kube-recover,com.docker.compose.replace=recovery-console-1,com.docker.compose.config-hash=5689834ed985b4f4310672f75b4aef75838d257b89739ce1f1220ec1f893fc17,com.docker.compose.service=recovery-console,com.docker.compose.version=5.3.1,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8080/tcp=127.0.0.1:8090,com.docker.compose.container-number=1,com.docker.compose.depends_on=source-app:service_healthy:false,target-app:service_healthy:false,com.docker.compose.image=sha256:7d3ed086123e000ccd78984f36cdfd915453655b1362aa749aab28ba5e01575b,com.docker.compose.oneoff=False,com.docker.compose.project=kube-recover,com.docker.compose.project.config_files=C:\\Users\\rohit\\Documents\\Codex\\2026-09-19\\this-is-x20\\outputs\\kube-recover\\compose.yaml",
+      "LocalVolumes": "3",
+      "Mounts": "kube-recover_r\u00e2\u20ac\u00a6,kube-recover_s\u00e2\u20ac\u00a6,kube-recover_t\u00e2\u20ac\u00a6",
+      "Name": "kube-recover-recovery-console-1",
+      "Names": "kube-recover-recovery-console-1",
+      "Networks": "kube-recover_default",
+      "Ports": "127.0.0.1:8090->8080/tcp",
+      "Project": "kube-recover",
+      "Publishers": [
+        {
+          "URL": "127.0.0.1",
+          "TargetPort": 8080,
+          "PublishedPort": 8090,
+          "Protocol": "tcp"
+        }
+      ],
+      "RunningFor": "12 minutes ago",
+      "Service": "recovery-console",
+      "Size": "0B",
+      "State": "running",
+      "Status": "Up 11 minutes (healthy)"
+    },
+    {
+      "Command": "\"python -m kube_reco\u00e2\u20ac\u00a6\"",
+      "CreatedAt": "2026-09-19 13:01:02 +0530 IST",
+      "ExitCode": 0,
+      "Health": "healthy",
+      "ID": "e4eb4418261f",
+      "Image": "kube-recover-desktop:0.2.0",
+      "Labels": "com.docker.compose.project.working_dir=C:\\Users\\rohit\\Documents\\Codex\\2026-09-19\\this-is-x20\\outputs\\kube-recover,desktop.docker.io/ports/8080/tcp=127.0.0.1:8091,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.project.config_files=C:\\Users\\rohit\\Documents\\Codex\\2026-09-19\\this-is-x20\\outputs\\kube-recover\\compose.yaml,com.docker.compose.replace=source-app-1,com.docker.compose.service=source-app,com.docker.compose.version=5.3.1,desktop.docker.io/ports.scheme=v2,com.docker.compose.config-hash=e0dd798ec2b0c75374637831f00570939778eb425f152a13773671b0767f0bf4,com.docker.compose.image=sha256:7d3ed086123e000ccd78984f36cdfd915453655b1362aa749aab28ba5e01575b,com.docker.compose.oneoff=False,com.docker.compose.project=kube-recover",
+      "LocalVolumes": "1",
+      "Mounts": "kube-recover_s\u00e2\u20ac\u00a6",
+      "Name": "kube-recover-source-app-1",
+      "Names": "kube-recover-source-app-1",
+      "Networks": "kube-recover_default",
+      "Ports": "127.0.0.1:8091->8080/tcp",
+      "Project": "kube-recover",
+      "Publishers": [
+        {
+          "URL": "127.0.0.1",
+          "TargetPort": 8080,
+          "PublishedPort": 8091,
+          "Protocol": "tcp"
+        }
+      ],
+      "RunningFor": "13 minutes ago",
+      "Service": "source-app",
+      "Size": "0B",
+      "State": "running",
+      "Status": "Up 12 minutes (healthy)"
+    },
+    {
+      "Command": "\"python -m kube_reco\u00e2\u20ac\u00a6\"",
+      "CreatedAt": "2026-09-19 13:01:02 +0530 IST",
+      "ExitCode": 0,
+      "Health": "healthy",
+      "ID": "20fa6afc81c0",
+      "Image": "kube-recover-desktop:0.2.0",
+      "Labels": "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8080/tcp=127.0.0.1:8092,com.docker.compose.config-hash=e814bde6e11c5e8ebda296cd036cc9e1d260496e9e20a2205d4997f129507ac6,com.docker.compose.depends_on=,com.docker.compose.image=sha256:7d3ed086123e000ccd78984f36cdfd915453655b1362aa749aab28ba5e01575b,com.docker.compose.replace=target-app-1,com.docker.compose.service=target-app,com.docker.compose.version=5.3.1,com.docker.compose.container-number=1,com.docker.compose.oneoff=False,com.docker.compose.project=kube-recover,com.docker.compose.project.config_files=C:\\Users\\rohit\\Documents\\Codex\\2026-09-19\\this-is-x20\\outputs\\kube-recover\\compose.yaml,com.docker.compose.project.working_dir=C:\\Users\\rohit\\Documents\\Codex\\2026-09-19\\this-is-x20\\outputs\\kube-recover",
+      "LocalVolumes": "1",
+      "Mounts": "kube-recover_t\u00e2\u20ac\u00a6",
+      "Name": "kube-recover-target-app-1",
+      "Names": "kube-recover-target-app-1",
+      "Networks": "kube-recover_default",
+      "Ports": "127.0.0.1:8092->8080/tcp",
+      "Project": "kube-recover",
+      "Publishers": [
+        {
+          "URL": "127.0.0.1",
+          "TargetPort": 8080,
+          "PublishedPort": 8092,
+          "Protocol": "tcp"
+        }
+      ],
+      "RunningFor": "13 minutes ago",
+      "Service": "target-app",
+      "Size": "0B",
+      "State": "running",
+      "Status": "Up 12 minutes (healthy)"
+    }
+  ],
+  "docker_status": {
+    "events": [
+      {
+        "message": "Started run",
+        "stage": "start",
+        "time": 1789802580.06382
+      },
+      {
+        "message": "Source volume and source HTTP checksum agree",
+        "stage": "source",
+        "time": 1789802580.936276
+      },
+      {
+        "message": "Backup committed and verified: aceac4500edc457c8549dc89266a4095",
+        "stage": "backup",
+        "time": 1789802583.1263604
+      },
+      {
+        "message": "Verified bytes atomically restored into the separate target Docker volume",
+        "stage": "restore",
+        "time": 1789802585.084107
+      },
+      {
+        "message": "Accepted: application identity, full checksum, 100 HTTP reads, health and latency all passed",
+        "stage": "verified",
+        "time": 1789802586.2618394
+      },
+      {
+        "message": "Started corrupt",
+        "stage": "start",
+        "time": 1789802608.7109296
+      },
+      {
+        "message": "Changed a byte on the real target volume; HTTP checksum detected corruption",
+        "stage": "fault",
+        "time": 1789802609.0485063
+      },
+      {
+        "message": "Started restore",
+        "stage": "start",
+        "time": 1789802628.5170496
+      },
+      {
+        "message": "Verified bytes atomically restored into the separate target Docker volume",
+        "stage": "restore",
+        "time": 1789802633.452361
+      },
+      {
+        "message": "Accepted: application identity, full checksum, 100 HTTP reads, health and latency all passed",
+        "stage": "verified",
+        "time": 1789802634.0567694
+      },
+      {
+        "message": "Started run",
+        "stage": "start",
+        "time": 1789802691.2792537
+      },
+      {
+        "message": "Source volume and source HTTP checksum agree",
+        "stage": "source",
+        "time": 1789802693.7814922
+      },
+      {
+        "message": "Backup committed and verified: 57bc02cb542e439c9f3cc174f12d6fd1",
+        "stage": "backup",
+        "time": 1789802696.9792058
+      },
+      {
+        "message": "Verified bytes atomically restored into the separate target Docker volume",
+        "stage": "restore",
+        "time": 1789802700.9135973
+      },
+      {
+        "message": "Accepted: application identity, full checksum, 100 HTTP reads, health and latency all passed",
+        "stage": "verified",
+        "time": 1789802701.84061
+      },
+      {
+        "time": 1789803216.4909053,
+        "stage": "start",
+        "message": "Started run"
+      },
+      {
+        "time": 1789803216.9434934,
+        "stage": "source",
+        "message": "Source volume and source HTTP checksum agree"
+      },
+      {
+        "time": 1789803217.9658577,
+        "stage": "backup",
+        "message": "Backup committed and verified: ec360390c7644256ac13dbedbab689bd"
+      },
+      {
+        "time": 1789803230.8719594,
+        "stage": "restore",
+        "message": "Verified bytes atomically restored into the separate target Docker volume"
+      },
+      {
+        "time": 1789803235.5481436,
+        "stage": "verified",
+        "message": "Accepted: application identity, full checksum, 100 HTTP reads, health and latency all passed"
+      },
+      {
+        "time": 1789803329.381178,
+        "stage": "start",
+        "message": "Started restore"
+      },
+      {
+        "time": 1789803332.5090163,
+        "stage": "restore",
+        "message": "Verified bytes atomically restored into the separate target Docker volume"
+      },
+      {
+        "time": 1789803333.2493303,
+        "stage": "verified",
+        "message": "Accepted: application identity, full checksum, 100 HTTP reads, health and latency all passed"
+      },
+      {
+        "time": 1789803347.2686918,
+        "stage": "start",
+        "message": "Started corrupt"
+      },
+      {
+        "time": 1789803347.7547488,
+        "stage": "fault",
+        "message": "Changed a byte on the real target volume; HTTP checksum detected corruption"
+      },
+      {
+        "time": 1789803390.7699509,
+        "stage": "start",
+        "message": "Started run"
+      },
+      {
+        "time": 1789803390.9104242,
+        "stage": "source",
+        "message": "Source volume and source HTTP checksum agree"
+      },
+      {
+        "time": 1789803394.0729406,
+        "stage": "backup",
+        "message": "Backup committed and verified: 8821e9d2638a42e3bc9d6e98d0fa83f4"
+      },
+      {
+        "time": 1789803394.700694,
+        "stage": "restore",
+        "message": "Verified bytes atomically restored into the separate target Docker volume"
+      },
+      {
+        "time": 1789803395.8585649,
+        "stage": "verified",
+        "message": "Accepted: application identity, full checksum, 100 HTTP reads, health and latency all passed"
+      }
+    ],
+    "history": [
+      {
+        "accepted": true,
+        "action": "run",
+        "backup_id": "aceac4500edc457c8549dc89266a4095",
+        "backup_ms": 1635.5326820000187,
+        "bytes_written": 12582912,
+        "elapsed_ms": 6344.492901000023,
+        "execution": "docker-volume-recovery",
+        "expected_sha256": "629e8c6f185838cd8af8c7bee1bb91d0e26dc85dfe39663e82a104b29f2f8660",
+        "kubernetes_validation": false,
+        "method": "chunked",
+        "observed_sha256": "629e8c6f185838cd8af8c7bee1bb91d0e26dc85dfe39663e82a104b29f2f8660",
+        "restore_ms": 1675.940068999978,
+        "run_id": "bc4b549be0374b37a8b9970e0e173ccf",
+        "state_bytes": 25165824,
+        "time": 1789802586.2360969
+      },
+      {
+        "accepted": true,
+        "action": "restore",
+        "backup_id": "aceac4500edc457c8549dc89266a4095",
+        "backup_ms": 1635.5326820000187,
+        "bytes_written": 12582912,
+        "elapsed_ms": 5546.97953699997,
+        "execution": "docker-volume-recovery",
+        "expected_sha256": "629e8c6f185838cd8af8c7bee1bb91d0e26dc85dfe39663e82a104b29f2f8660",
+        "kubernetes_validation": false,
+        "method": "chunked",
+        "observed_sha256": "629e8c6f185838cd8af8c7bee1bb91d0e26dc85dfe39663e82a104b29f2f8660",
+        "restore_ms": 2856.619877000014,
+        "run_id": "ad2163ba6e3b481c94717da888d3c23b",
+        "state_bytes": 25165824,
+        "time": 1789802634.0374546
+      },
+      {
+        "accepted": true,
+        "action": "run",
+        "backup_id": "57bc02cb542e439c9f3cc174f12d6fd1",
+        "backup_ms": 3022.8259999999523,
+        "bytes_written": 25165824,
+        "elapsed_ms": 10810.81771800001,
+        "execution": "docker-volume-recovery",
+        "expected_sha256": "629e8c6f185838cd8af8c7bee1bb91d0e26dc85dfe39663e82a104b29f2f8660",
+        "kubernetes_validation": false,
+        "method": "snapshot",
+        "observed_sha256": "629e8c6f185838cd8af8c7bee1bb91d0e26dc85dfe39663e82a104b29f2f8660",
+        "restore_ms": 3832.3150589999955,
+        "run_id": "e1b0c9b809f24007ba1cfe5a995f5650",
+        "state_bytes": 25165824,
+        "time": 1789802701.5885723
+      },
+      {
+        "run_id": "fa4346283fe24efcae060329c26ccecc",
+        "time": 1789803235.458691,
+        "action": "run",
+        "accepted": true,
+        "backup_id": "ec360390c7644256ac13dbedbab689bd",
+        "method": "chunked",
+        "backup_ms": 832.6125739999952,
+        "restore_ms": 12708.229516000074,
+        "bytes_written": 0,
+        "state_bytes": 25165824,
+        "expected_sha256": "629e8c6f185838cd8af8c7bee1bb91d0e26dc85dfe39663e82a104b29f2f8660",
+        "observed_sha256": "629e8c6f185838cd8af8c7bee1bb91d0e26dc85dfe39663e82a104b29f2f8660",
+        "elapsed_ms": 19055.525040000022,
+        "execution": "docker-volume-recovery",
+        "kubernetes_validation": false
+      },
+      {
+        "run_id": "816da86303e7499fbdc23ae2d4ee1c0e",
+        "time": 1789803333.2266564,
+        "action": "restore",
+        "accepted": true,
+        "backup_id": "ec360390c7644256ac13dbedbab689bd",
+        "method": "chunked",
+        "backup_ms": 832.6125739999952,
+        "restore_ms": 1504.0305570000783,
+        "bytes_written": 0,
+        "state_bytes": 25165824,
+        "expected_sha256": "629e8c6f185838cd8af8c7bee1bb91d0e26dc85dfe39663e82a104b29f2f8660",
+        "observed_sha256": "629e8c6f185838cd8af8c7bee1bb91d0e26dc85dfe39663e82a104b29f2f8660",
+        "elapsed_ms": 3960.8077170000797,
+        "execution": "docker-volume-recovery",
+        "kubernetes_validation": false
+      },
+      {
+        "run_id": "6a057294a9704ee2b64a47dd51045048",
+        "time": 1789803395.2706394,
+        "action": "run",
+        "accepted": true,
+        "backup_id": "8821e9d2638a42e3bc9d6e98d0fa83f4",
+        "method": "chunked",
+        "backup_ms": 2971.396596000204,
+        "restore_ms": 517.2155029999885,
+        "bytes_written": 0,
+        "state_bytes": 25165824,
+        "expected_sha256": "629e8c6f185838cd8af8c7bee1bb91d0e26dc85dfe39663e82a104b29f2f8660",
+        "observed_sha256": "629e8c6f185838cd8af8c7bee1bb91d0e26dc85dfe39663e82a104b29f2f8660",
+        "elapsed_ms": 4533.431976999964,
+        "execution": "docker-volume-recovery",
+        "kubernetes_validation": false
+      }
+    ],
+    "last_backup": {
+      "backup_id": "8821e9d2638a42e3bc9d6e98d0fa83f4",
+      "backup_ms": 2971.396596000204,
+      "bytes_written": 0,
+      "state_hash": "629e8c6f185838cd8af8c7bee1bb91d0e26dc85dfe39663e82a104b29f2f8660",
+      "expected": {
+        "sha256": "629e8c6f185838cd8af8c7bee1bb91d0e26dc85dfe39663e82a104b29f2f8660",
+        "bytes": 25165824,
+        "record0_hash": "8f440f082d78620b3064f0a6e5c09c2d15f1a96e8e9b2ab5cf74b1feb26ddde0"
+      },
+      "method": "chunked",
+      "source_id": "6d24da3a73914ef0bf32d41283a9890c",
+      "target_id": "b39f962371c14af5806b7a967e6d95cf",
+      "created": 1789803393.896732
+    },
+    "last_result": {
+      "run_id": "6a057294a9704ee2b64a47dd51045048",
+      "time": 1789803395.2706394,
+      "action": "run",
+      "accepted": true,
+      "dimensions": {
+        "application_identity": true,
+        "data_integrity": true,
+        "service_behavior": true,
+        "health_and_slo": true
+      },
+      "backup_id": "8821e9d2638a42e3bc9d6e98d0fa83f4",
+      "method": "chunked",
+      "backup_ms": 2971.396596000204,
+      "restore_ms": 517.2155029999885,
+      "bytes_written": 0,
+      "state_bytes": 25165824,
+      "expected_sha256": "629e8c6f185838cd8af8c7bee1bb91d0e26dc85dfe39663e82a104b29f2f8660",
+      "observed_sha256": "629e8c6f185838cd8af8c7bee1bb91d0e26dc85dfe39663e82a104b29f2f8660",
+      "service": {
+        "count": 100,
+        "errors": 0,
+        "error_rate": 0.0,
+        "latency_ms": {
+          "p50": 3.4643480000795535,
+          "p95": 12.37428100012039,
+          "p99": 28.120059000002584
+        },
+        "slo_ms": 1000,
+        "passed": true,
+        "raw_latency_ms": [
+          10.098787000060838,
+          3.4370610001133173,
+          3.7809779998951853,
+          3.18764700000429,
+          3.9390179999827524,
+          3.9148409998688294,
+          6.175730999984808,
+          3.2431970000743604,
+          3.361804999940432,
+          2.8838679997988947,
+          3.061093000042092,
+          2.818348000118931,
+          3.3760569999685686,
+          3.442510000013499,
+          3.1583119998686016,
+          4.463560999965921,
+          3.1640980000702257,
+          2.557356999886906,
+          4.37230600005023,
+          3.8948489998347213,
+          3.146952999941277,
+          24.35934699997233,
+          3.155395000021599,
+          3.7371920000168757,
+          3.3552759998656256,
+          3.0622609999682027,
+          3.155289000005723,
+          3.3237729999200383,
+          2.475233000041044,
+          3.060107000010248,
+          2.287615999875925,
+          2.5404979999166244,
+          2.4909999999636057,
+          3.4239120000165713,
+          2.961238999887428,
+          3.071019000117303,
+          3.380726999921535,
+          4.053449999901204,
+          2.7015969999411027,
+          1.9012679999832471,
+          2.4829960000261053,
+          2.5120289999449597,
+          1.8149579998407717,
+          3.301934000091933,
+          2.465944000050513,
+          3.2154839998383977,
+          3.6635779999869555,
+          2.9416469999432593,
+          4.774280999981784,
+          3.319660999977714,
+          3.112041999884241,
+          12.37428100012039,
+          3.553284000190615,
+          3.3474639999440114,
+          3.9986219999263994,
+          5.805365000014717,
+          3.4293119999802,
+          4.700889000105235,
+          3.607109999848035,
+          4.0146640001239575,
+          15.772608999895965,
+          3.5691410000708856,
+          6.171079000068858,
+          4.9710740001955855,
+          3.039749999970809,
+          4.250136999871756,
+          2.634483000065302,
+          3.5649849999117578,
+          2.8925970000273082,
+          20.331715000111217,
+          3.6451270000270597,
+          3.4374550000393356,
+          3.3919429999968997,
+          5.736163999927157,
+          5.588335999846095,
+          3.702324000187218,
+          3.4821560000182217,
+          3.4771630000705045,
+          3.3817519999956858,
+          3.4643480000795535,
+          4.28061999991769,
+          3.6209720001352252,
+          3.4729429999060812,
+          3.6129310001342674,
+          4.943834999949104,
+          3.6893110000164597,
+          4.554326999823388,
+          4.429548999951294,
+          28.120059000002584,
+          3.093398999908459,
+          4.105888999902163,
+          3.2104339998113574,
+          3.0596900001000904,
+          4.543027999943661,
+          5.1533910000216565,
+          4.3760649998603185,
+          6.364709000081348,
+          70.29905600006714,
+          5.040682000071683,
+          4.729734999955326
+        ]
+      },
+      "elapsed_ms": 4533.431976999964,
+      "execution": "docker-volume-recovery",
+      "kubernetes_validation": false
+    },
+    "message": "Recovery verified against the running target container",
+    "phase": "accepted",
+    "busy": false,
+    "source": {
+      "online": true,
+      "ready": true,
+      "application_id": "6d24da3a73914ef0bf32d41283a9890c",
+      "protocol": "state-blocks-v1",
+      "role": "source",
+      "container_hostname": "e4eb4418261f",
+      "state_path": "/data/state.bin",
+      "bytes": 25165824,
+      "sha256": "629e8c6f185838cd8af8c7bee1bb91d0e26dc85dfe39663e82a104b29f2f8660"
+    },
+    "target": {
+      "online": true,
+      "ready": true,
+      "application_id": "b39f962371c14af5806b7a967e6d95cf",
+      "protocol": "state-blocks-v1",
+      "role": "target",
+      "container_hostname": "20fa6afc81c0",
+      "state_path": "/data/state.bin",
+      "bytes": 25165824,
+      "sha256": "629e8c6f185838cd8af8c7bee1bb91d0e26dc85dfe39663e82a104b29f2f8660"
+    },
+    "target_matches_backup": true,
+    "mode": "Real Docker volumes + container-to-container HTTP",
+    "repository": {
+      "backups": 4,
+      "bytes": 37756965
+    }
+  },
+  "kubernetes": {
+    "source": {
+      "context": "docker-desktop",
+      "namespace": "kr-source-961da742",
+      "nodes": [
+        {
+          "name": "desktop-control-plane",
+          "ready": true
+        }
+      ],
+      "pods": [
+        {
+          "name": "state-service-54f9cb7b7d-tznfn",
+          "phase": "Running",
+          "containers": [
+            {
+              "ready": true,
+              "restarts": 6
+            }
+          ]
+        }
+      ],
+      "pvcs": [
+        {
+          "name": "app-data",
+          "phase": "Bound"
+        }
+      ],
+      "application": {
+        "healthz": {
+          "healthy": true
+        },
+        "state": {
+          "bytes": 25165824,
+          "sha256": "629e8c6f185838cd8af8c7bee1bb91d0e26dc85dfe39663e82a104b29f2f8660"
+        },
+        "record?index=0": {
+          "index": 0,
+          "bytes": 4096,
+          "sha256": "8f440f082d78620b3064f0a6e5c09c2d15f1a96e8e9b2ab5cf74b1feb26ddde0"
+        }
+      }
+    },
+    "target": {
+      "context": "kind-kr-target-x20",
+      "namespace": "kr-target-961da742",
+      "nodes": [
+        {
+          "name": "kr-target-x20-control-plane",
+          "ready": true
+        }
+      ],
+      "pods": [
+        {
+          "name": "state-service-54f9cb7b7d-j5825",
+          "phase": "Running",
+          "containers": [
+            {
+              "ready": true,
+              "restarts": 6
+            }
+          ]
+        }
+      ],
+      "pvcs": [
+        {
+          "name": "app-data",
+          "phase": "Bound"
+        }
+      ],
+      "application": {
+        "healthz": {
+          "healthy": true
+        },
+        "state": {
+          "bytes": 25165824,
+          "sha256": "629e8c6f185838cd8af8c7bee1bb91d0e26dc85dfe39663e82a104b29f2f8660"
+        },
+        "record?index=0": {
+          "index": 0,
+          "bytes": 4096,
+          "sha256": "8f440f082d78620b3064f0a6e5c09c2d15f1a96e8e9b2ab5cf74b1feb26ddde0"
+        }
+      }
+    }
+  },
+  "accepted": true
+}

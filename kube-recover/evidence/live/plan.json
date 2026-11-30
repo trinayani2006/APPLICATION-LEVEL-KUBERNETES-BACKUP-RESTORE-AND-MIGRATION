@@ -1,0 +1,231 @@
+{
+  "accepted": true,
+  "config_hash": "d036c8f68d5789d6323dc3d94b835c32e5eba7e89e6284910334382a694f18f6",
+  "operations": [
+    "|Namespace||kr-target-961da742",
+    "|ConfigMap|kr-target-961da742|app-config",
+    "|PersistentVolumeClaim|kr-target-961da742|app-data",
+    "apps|Deployment|kr-target-961da742|state-service",
+    "|Service|kr-target-961da742|state-service"
+  ],
+  "plan_hash": "348e9214d2e69fad3d11e3a877fff9efdaacec04cda0a9f4879901f36f273e04",
+  "rejections": [],
+  "resources": [
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "labels": {
+          "app.kubernetes.io/managed-by": "kube-recover"
+        },
+        "name": "kr-target-961da742"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "data": {
+        "APP_MODE": "recovery"
+      },
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "app-config",
+        "namespace": "kr-target-961da742"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "PersistentVolumeClaim",
+      "metadata": {
+        "name": "app-data",
+        "namespace": "kr-target-961da742"
+      },
+      "spec": {
+        "accessModes": [
+          "ReadWriteOnce"
+        ],
+        "resources": {
+          "requests": {
+            "storage": "1Gi"
+          }
+        },
+        "storageClassName": "standard"
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "state-service",
+        "namespace": "kr-target-961da742"
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "state-service"
+          }
+        },
+        "strategy": {
+          "type": "Recreate"
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "state-service"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "command": [
+                  "python",
+                  "-m",
+                  "kube_recover",
+                  "serve",
+                  "--state",
+                  "/data/state.bin",
+                  "--host",
+                  "0.0.0.0",
+                  "--port",
+                  "8080"
+                ],
+                "envFrom": [
+                  {
+                    "configMapRef": {
+                      "name": "app-config"
+                    }
+                  }
+                ],
+                "image": "kube-recover:0.1.0",
+                "imagePullPolicy": "IfNotPresent",
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/healthz",
+                    "port": 8080
+                  },
+                  "initialDelaySeconds": 5,
+                  "periodSeconds": 10
+                },
+                "name": "app",
+                "ports": [
+                  {
+                    "containerPort": 8080
+                  }
+                ],
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/healthz",
+                    "port": 8080
+                  },
+                  "periodSeconds": 2
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "256Mi"
+                  },
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "64Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true
+                },
+                "volumeMounts": [
+                  {
+                    "mountPath": "/data",
+                    "name": "data"
+                  }
+                ]
+              }
+            ],
+            "securityContext": {
+              "fsGroup": 10001,
+              "runAsGroup": 10001,
+              "runAsUser": 10001
+            },
+            "volumes": [
+              {
+                "name": "data",
+                "persistentVolumeClaim": {
+                  "claimName": "app-data"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "state-service",
+        "namespace": "kr-target-961da742"
+      },
+      "spec": {
+        "ports": [
+          {
+            "port": 8080,
+            "targetPort": 8080
+          }
+        ],
+        "selector": {
+          "app": "state-service"
+        }
+      }
+    }
+  ],
+  "rule_version": "2026-09-19.1",
+  "rules_hash": "72f71e5a879d8fdc95fde499ab5f277d018ca584e08351c903c45a3b47226205",
+  "schema_version": 1,
+  "source_hash": "b80de81669130bbe633c30d11793644ed74e64aa12346526d02724da61b88b61",
+  "target_hash": "382f76ae463afc9d9e6bed077c2a741d8467ecb9ff48747893cfe53bbaf08dd5",
+  "transformations": [
+    {
+      "after": "kr-target-961da742",
+      "before": "kr-source-961da742",
+      "resource": "|Namespace||kr-target-961da742",
+      "rule": "namespace-map-v1"
+    },
+    {
+      "after": "kr-target-961da742",
+      "before": "kr-source-961da742",
+      "resource": "|ConfigMap|kr-target-961da742|app-config",
+      "rule": "namespace-map-v1"
+    },
+    {
+      "after": "kr-target-961da742",
+      "before": "kr-source-961da742",
+      "resource": "|PersistentVolumeClaim|kr-target-961da742|app-data",
+      "rule": "namespace-map-v1"
+    },
+    {
+      "after": "standard",
+      "before": "hostpath",
+      "resource": "|PersistentVolumeClaim|kr-target-961da742|app-data",
+      "rule": "storage-class-v1"
+    },
+    {
+      "after": "kr-target-961da742",
+      "before": "kr-source-961da742",
+      "resource": "apps|Deployment|kr-target-961da742|state-service",
+      "rule": "namespace-map-v1"
+    },
+    {
+      "after": "kr-target-961da742",
+      "before": "kr-source-961da742",
+      "resource": "|Service|kr-target-961da742|state-service",
+      "rule": "namespace-map-v1"
+    }
+  ],
+  "variant": "full"
+}

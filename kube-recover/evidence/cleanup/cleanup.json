@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-09-19T13:12:35.8225380+05:30",
+  "authorized_scope": "Remove unnecessary Kubernetes clusters or pods",
+  "removed_clusters": [
+    "kc-source",
+    "kc-target"
+  ],
+  "retained_clusters": [
+    "desktop",
+    "kr-target-x20"
+  ],
+  "prechecks": "kc-source and kc-target have only default/system namespaces and system workloads; no PVCs, PVs or CRDs; default namespace has only kube-root-ca.crt and kubernetes service",
+  "retained_app_namespaces": [
+    "kr-source-961da742",
+    "kr-target-961da742"
+  ]
+}
