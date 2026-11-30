@@ -115,4 +115,19 @@ scripts/          repeatable local-cluster commands
 tests/            unit, negative, integration and reduced-campaign tests
 docs/             architecture, traceability, operations and live runbooks
 evidence/         newly executed validation results, no credentials
+
+## macOS Setup
+
+1. Open Terminal and navigate to the kube-recover project directory.
+2. Ensure Python 3.11 or newer is installed using `python3 --version`.
+3. Start Docker Desktop before running container-based workflows.
+4. Run the following commands:
+
+```bash
+python3 -m kube_recover demo --output runs/demo
+python3 -m unittest discover -s tests -v
+docker compose up -d --build
+```
+
+Open http://localhost:8090 to access the recovery dashboard.
 ```
